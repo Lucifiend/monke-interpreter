@@ -9,9 +9,7 @@ type Token struct {
 	Literal string
 }
 
-// now, define the tokens ig?
-// huh, this is somewhere c could have used macros for later in the lexer
-
+// now, define the tokens
 const (
 	ILLEGAL = "ILLEGAL"
 	EOF     = "EOF"
@@ -36,3 +34,18 @@ const (
 	FUNCTION = "FUNCTION"
 	LET      = "LET"
 )
+
+var keywords = map[string]TokenType{
+	"fn":  FUNCTION,
+	"let": LET,
+}
+
+// go syntax stuff, looking up stuff on a map returns two types, the value expected and the bool representing successful lookup
+// ; found after the if statement is for running { ... } only when found is true
+// LookupIdent
+func LookupIdent(ident string) TokenType {
+	if tok, found := keywords[ident]; found {
+		return tok
+	}
+	return IDENT
+}

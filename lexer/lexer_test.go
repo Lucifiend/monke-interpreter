@@ -5,6 +5,8 @@ import (
 	"testing"
 )
 
+// test function on lexer, checks whether tokens are correctly assigned
+
 func TestNextToken(t *testing.T) {
 	input := `=+(){},;`
 	tests := []struct {
