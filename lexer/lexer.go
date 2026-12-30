@@ -11,8 +11,9 @@ import (
 // this would mean I need to read the char from the input
 // then run a switch case to match with the respective token.
 
-// source -> tokens here for lexer
-// let a = 1 -> array with LET, IDENTIFIER("a"), ...
+// source string -> array tokens here for lexer
+// an example is
+// "let a = 1;" -> [ LET, IDENTIFIER("a"), ... ]
 
 type Lexer struct {
 	input        string
@@ -32,7 +33,7 @@ func (l *Lexer) readChar() {
 	l.readPosition += 1
 }
 
-// New is the initialising function, returns a pointer to the lexer
+// New is the initialising function, returns a pointer to the created lexer
 func New(input string) *Lexer {
 	l := &Lexer{input: input}
 	l.readChar()
